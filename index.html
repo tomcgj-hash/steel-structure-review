@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>钢结构画册拆解 · 素材审核</title>
+<style>
+:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#1746a2;--accent2:#409eff;--warn:#ea5b0b;--ok:#0f9d58;--bg:#fff;--soft:#f6f8fb}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 96px}
+header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:30}
+header.top .in{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.2px}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:12px;letter-spacing:0}
+nav.tabs{margin-left:auto;display:flex;gap:6px}
+nav.tabs button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:14px}
+nav.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+h1{font-size:22px;margin:26px 0 6px}
+h2{font-size:18px;margin:30px 0 10px}
+h3{font-size:15px;margin:18px 0 8px}
+p.lead{color:var(--muted);margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 6px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft)}
+.stat b{display:block;font-size:20px;line-height:1.2}
+.stat span{color:var(--muted);font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;white-space:nowrap}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:13px}
+.note{border-left:3px solid var(--accent2);background:var(--soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.note.warn{border-left-color:var(--warn)}
+.note.ok{border-left-color:var(--ok)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13.5px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.ghost{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;position:relative;transition:box-shadow .15s}
+.card:hover{box-shadow:0 6px 22px rgba(15,23,42,.10)}
+.card .thumb{aspect-ratio:4/3;background:#f1f5f9;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card .thumb img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.card .meta{padding:8px 10px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
+.card .meta b{color:var(--ink);font-weight:600;display:block;font-size:13px;word-break:break-all}
+.card .tag{position:absolute;top:8px;left:8px;background:rgba(15,23,42,.78);color:#fff;font-size:11px;padding:2px 7px;border-radius:999px}
+.card .st{position:absolute;top:8px;right:8px;font-size:11px;padding:2px 7px;border-radius:999px;color:#fff}
+.st.keep{background:var(--ok)}.st.drop{background:#dc2626}.st.repl{background:var(--accent2)}.st.hold{background:var(--warn)}
+.card .fl{position:absolute;bottom:0;left:0;right:0;background:rgba(234,91,11,.94);color:#fff;font-size:11.5px;padding:4px 8px}
+#lb{position:fixed;inset:0;background:rgba(8,12,22,.94);z-index:100;display:none;flex-direction:column}
+#lb.on{display:flex}
+#lb .bar{display:flex;gap:8px;align-items:center;padding:10px 12px;color:#fff;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.14)}
+#lb .bar .name{font-weight:600;font-size:14px;margin-right:auto;word-break:break-all}
+#lb button{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer}
+#lb button.act{background:#fff;color:#0f172a;border-color:#fff}
+#lb .stage{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:14px}
+#lb .stage img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#lb.zoom .stage{align-items:flex-start;justify-content:flex-start;cursor:grab}
+#lb.zoom .stage img{max-width:none;max-height:none;width:auto;height:auto}
+#lb .foot{padding:10px 12px;color:#cbd5e1;font-size:12.5px;border-top:1px solid rgba(255,255,255,.14);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#lb .foot input{flex:1;min-width:180px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:8px;padding:7px 10px;font-size:13px}
+#lb .pageview{position:absolute;inset:0;background:rgba(8,12,22,.97);display:none;flex-direction:column;z-index:5}
+#lb .pageview.on{display:flex}
+#lb .pageview .hdr{color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center}
+#lb .pageview .hdr b{margin-right:auto;font-size:14px}
+#lb .pageview .body{flex:1;overflow:auto;padding:10px;text-align:center}
+#lb .pageview img{max-width:100%;height:auto;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.toolbar{position:sticky;top:57px;z-index:20;background:linear-gradient(#fff 70%,rgba(255,255,255,.86));padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:6px}
+.exportbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:9px 15px;font-size:14px;cursor:pointer}
+.btn.sec{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn.sm{padding:5px 10px;font-size:12.5px;border-radius:8px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q h3{margin:0 0 4px}
+.q .opts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.q .opts label{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;cursor:pointer;background:#fff}
+.q .opts input{display:none}
+.q .opts input:checked+span{color:#fff}
+.q .opts label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.q textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:13.5px;resize:vertical;min-height:44px}
+.foot-nav{display:none}
+.hide{display:none!important}
+@media(max-width:1023px){
+  .wrap{padding:0 14px 84px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+  .toolbar{top:0}
+  nav.tabs{display:none}
+  .foot-nav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:40;padding-bottom:env(safe-area-inset-bottom)}
+  .foot-nav button{flex:1;border:0;background:none;padding:9px 4px 8px;font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
+  .foot-nav button.on{color:var(--accent)}
+  .foot-nav i{font-style:normal;font-size:18px;line-height:1}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="brand">STEEL STRUCTURES · 画册拆解审核<small>110 张素材 · 16 个案例 · 两轮视觉复核已执行</small></div>
+  <nav class="tabs">
+    <button data-v="assets" class="on">素材核对</button>
+    <button data-v="report">拆解报告</button>
+    <button data-v="ask">待你拍板</button>
+  </nav>
+</div></header>
+
+<div class="wrap">
+<section id="v-assets">
+  <h1>素材逐张核对</h1>
+  <p class="lead">点任意一张放大（可切 1:1 看真实清晰度、可调出原画册页对照）。点「保留 / 替换 / 删掉 / 待定」留下意见，最后点右上「导出批注」把 JSON 发我即可。</p>
+  <div class="cards">
+    <div class="stat"><b id="s-total">110</b><span>素材总数</span></div>
+    <div class="stat"><b id="s-big">17</b><span>能当大图（≥1000px 宽）</span></div>
+    <div class="stat"><b id="s-small">93</b><span>小图（&lt;1000px，只做缩略图）</span></div>
+    <div class="stat"><b id="s-done">0</b><span>你已批注</span></div>
+  </div>
+  <div class="note warn"><b>两个硬限制先说清：</b>① 这本 PDF 的图形本身只有 110 dpi，所有像素都是真值，放大不会变清楚；② 构件/板材/配件的小图只有 99–328 px 宽，当主图会糊——要么小卡片排版，要么我重绘 SVG。</div>
+
+  <div class="toolbar">
+    <div class="filters" id="filters"></div>
+    <div class="exportbar">
+      <button class="btn sec sm" id="btn-flagged">只看存疑</button>
+      <button class="btn sec sm" id="btn-clear">清空我的批注</button>
+      <button class="btn" id="btn-export">导出批注（发我）</button>
+      <span style="color:var(--muted);font-size:12.5px" id="export-hint"></span>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="v-report" class="hide">
+  <h1>拆解报告</h1>
+
+  <div class="note"><b>一句话结论：</b>主资料 <code>STEEL STRUCTURES.pdf</code> 能拆、够建一个完整的钢结构英文站——4 类体系、6 档标准刚架跨度、13 项构件、CLASSIC 板材 + 5 色、16 项配件、4 条产线、16 个项目案例；但它有三个硬伤：<b>全册零署名（没有公司名/logo/联系方式）</b>、<b>图形只有 110 dpi（构件类小图只够做缩略图）</b>、<b>鸿达那本是建筑机械、不是同一家公司</b>。</div>
+
+  <h2>一、资料身份</h2>
+  <table>
+    <tr><th>文件</th><th>页数</th><th>是什么</th><th>可用性</th></tr>
+    <tr><td><code>STEEL STRUCTURES.pdf</code></td><td>23</td><td>英文钢结构画册：结构体系 / 标准刚架 / 构件 / 板材 / 配件 / 产线 / 案例</td><td>✅ 主资料</td></tr>
+    <tr><td><code>鸿达综合画册2026.pdf</code></td><td>31</td><td>山东鸿达建工集团（1983，莱阳）建筑机械画册：塔机 / 施工升降机 / 搅拌站 / 沥青站 / 泵车</td><td>❌ 不是钢结构，且非同一家公司</td></tr>
+  </table>
+
+  <h2>二、抽出什么</h2>
+  <table>
+    <tr><th>维度</th><th>数据</th><th>来源页</th></tr>
+    <tr><td>结构体系</td><td>门式刚架 / 钢框架 / 钢桁架 / 钢网架（各含 FEATURES + NODES + APPLICATION）</td><td>p3</td></tr>
+    <tr><td>标准刚架跨度</td><td>RS1 50 · SS 60 · CS 100 · MS1 150 · MS2 200 · MS3 400（m）</td><td>p4（纯矢量，无图）</td></tr>
+    <tr><td>主构件</td><td>钢柱 / 钢梁 / 抗风柱 / 屋面檩条·墙檩 / 钢天沟 / 吊车梁（材料与作用齐全）</td><td>p5</td></tr>
+    <tr><td>次构件</td><td>水平支撑 / 柱间支撑 / 拉条 / 系杆 / 角撑 / 屋面板·墙面板</td><td>p5</td></tr>
+    <tr><td>板材</td><td>CLASSIC WALL PANEL 9 款（含断面尺寸标注）+ CLASSIC COMPOSITE BOARD 2 款 + COLOR SELECTION 5 色</td><td>p6</td></tr>
+    <tr><td>配件</td><td>通风器 6 / 紧固件 5 / 门窗幕墙 5</td><td>p7</td></tr>
+    <tr><td>产能</td><td>70,000 m² 车间 · 8 条线 · 10 万吨/年 · 500+ 生产团队 · 4 台核心设备</td><td>p8</td></tr>
+    <tr><td>案例</td><td>16 个（菲律宾 2、青岛 2、潍坊、乌拉圭、荷兰、阿鲁巴、澳洲、尼日尔、巴拿马、安哥拉、哥斯达黎加、巴西、酒店、会议中心）</td><td>p9–23</td></tr>
+    <tr><td>资质</td><td>钢结构专业承包一级 · 幕墙二级 · EN 1090(CE) · EXC-3 · ISO9001 · ERP</td><td>p2</td></tr>
+  </table>
+
+  <h2>三、图片质量（真值，非放大）</h2>
+  <table>
+    <tr><th>类别</th><th>张数</th><th>实际像素</th><th>能怎么用</th></tr>
+    <tr><td>案例照片</td><td>63</td><td>hero 1080–1172 / 配图 395–814</td><td>✅ 案例页、卡片、半幅 hero</td></tr>
+    <tr><td>标注大图 / 章节横幅</td><td>3</td><td>1871×1261 / 1222×432 / 1281×415</td><td>✅ 首页、板块开篇</td></tr>
+    <tr><td>结构体系方案图 + 节点图</td><td>8</td><td>233–287 宽</td><td>⚠️ 小卡片</td></tr>
+    <tr><td>板材 / 色卡</td><td>16</td><td>124–328 宽</td><td>⚠️ 规格行小图</td></tr>
+    <tr><td>配件</td><td>16</td><td>99–244 宽</td><td>⚠️ 图标级</td></tr>
+    <tr><td>车间设备</td><td>4</td><td>307×190</td><td>⚠️ 产线卡片</td></tr>
+  </table>
+
+  <h2>四、源文里的问题</h2>
+  <table>
+    <tr><th>#</th><th>问题</th><th>处理</th></tr>
+    <tr><td>1</td><td>全册零署名：没有公司名、logo、网址、邮箱、电话</td><td>建站前你定品牌名</td></tr>
+    <tr><td>2</td><td>潍坊项目地址写成 <code>Qingdao, China</code></td><td>标存疑，不擅改</td></tr>
+    <tr><td>3</td><td>澳洲机库「height 32m」与「檐高 7.5m」互斥</td><td>标存疑</td></tr>
+    <tr><td>4</td><td>拼写错：<code>Materiail</code> / <code>iron ptate</code> / <code>overallstiffiness</code> 等</td><td>建站改写正确英文；材料/尺寸/面积不动</td></tr>
+    <tr><td>5</td><td>5 个项目只有名字+国别，无面积无结构</td><td>案例卡留空，不编</td></tr>
+    <tr><td>6</td><td>板材系列名 OCR 读成 ICLASSIC</td><td>已修正为 CLASSIC WALL PANEL / COMPOSITE BOARD / COLOR SELECTION</td></tr>
+    <tr><td>7</td><td>鸿达画册是建筑机械，非同一家公司</td><td>建议本次不用</td></tr>
+  </table>
+
+  <h2>五、两轮视觉复核记录</h2>
+  <table>
+    <tr><th>轮次</th><th>查了什么</th><th>结论 / 已改</th></tr>
+    <tr><td>第 1 轮</td><td>8 张关键页：读公司名、判图片性质</td><td>零署名（44 页文字层交叉确认）；第 1 页其实是<b>部件拆解标注图</b>不是封面；体系/节点/构件小图 = 3D 渲染，车间/设备/案例 = 真实照片</td></tr>
+    <tr><td>第 2 轮</td><td>133 张逐格核对「文件名 = 图内容」</td><td>2 处名字与画面不符（其实是章节横幅）已改名；设备 4 格原是整页截图已重裁成纯照片；案例主图去掉左侧文字栏重裁；案例 16/16 相符</td></tr>
+  </table>
+  <div class="note warn">两处<b>存疑</b>：<code>fixed-window</code>（像整栋外景）、<code>chemical-bolt</code>（像膨胀机械锚栓）。名字取自原文图注，我没擅改，麻烦你确认一下。</div>
+
+  <h2>六、建议的网站结构</h2>
+  <table>
+    <tr><th>路由</th><th>内容</th></tr>
+    <tr><td><code>/</code></td><td>部件拆解标注大图作 hero + 6 个硬数字（30 年 / 70,000 m² / 8 条线 / 10 万吨 / 500+ / 80 国）</td></tr>
+    <tr><td><code>/structures/</code></td><td>4 种结构体系</td></tr>
+    <tr><td><code>/frames/</code></td><td>标准刚架 RS1–MS3 跨度对照（50→400 m）</td></tr>
+    <tr><td><code>/components/</code></td><td>主构件 / 次构件 / 板材型谱 + 色卡 / 配件</td></tr>
+    <tr><td><code>/projects/</code> <code>/projects/&lt;slug&gt;/</code></td><td>16 个案例（可筛选）+ 单案例页</td></tr>
+    <tr><td><code>/factory/</code></td><td>产能 + 4 条产线设备</td></tr>
+    <tr><td><code>/about/</code> <code>/quote/</code></td><td>公司史与资质 / 询价</td></tr>
+  </table>
+</section>
+
+<section id="v-ask" class="hide">
+  <h1>等你拍板</h1>
+  <p class="lead">选完点「导出批注」，会和素材批注一起打包成 JSON 发我就行。</p>
+  <div id="qs"></div>
+  <div class="exportbar"><button class="btn" id="btn-export2">导出我的答复</button><span id="export-hint2" style="color:var(--muted);font-size:12.5px"></span></div>
+</section>
+</div>
+
+<nav class="foot-nav">
+  <button data-v="assets" class="on"><i>▦</i>素材</button>
+  <button data-v="report"><i>≡</i>报告</button>
+  <button data-v="ask"><i>!</i>拍板</button>
+</nav>
+
+<div id="lb">
+  <div class="bar">
+    <span class="name" id="lb-name"></span>
+    <button id="lb-zoom">1:1 实际像素</button>
+    <button id="lb-src">看原画册页</button>
+    <button id="lb-prev">←</button>
+    <button id="lb-next">→</button>
+    <button id="lb-close">关闭 ✕</button>
+  </div>
+  <div class="stage" id="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="foot">
+    <span id="lb-meta"></span>
+    <input id="lb-note" placeholder="一句话意见（可选，例如：这张换掉 / 裁左边">
+    <button data-st="keep" class="stbtn">保留</button>
+    <button data-st="repl" class="stbtn">替换</button>
+    <button data-st="drop" class="stbtn">删掉</button>
+    <button data-st="hold" class="stbtn">待定</button>
+  </div>
+  <div class="pageview" id="lb-pv">
+    <div class="hdr"><b id="pv-title"></b><button id="pv-close">返回素材</button></div>
+    <div class="body"><img id="pv-img" alt=""></div>
+  </div>
+</div>
+
+<script>
+const QS=[
+ {id:"q1",t:"1. 品牌 / 公司名用哪个？（必选）",o:["供应商真实英文名（另发全称+logo）","你对外的主体（广州汉婷/自定商号）","先中性占位，后期替换"]},
+ {id:"q2",t:"2. 鸿达那本建筑机械画册怎么处理？",o:["本次不用，只做钢结构站","只借集团背景/资质做 About","另建一个建筑机械站"]},
+ {id:"q3",t:"3. 构件/板材/配件小图（99–328px）怎么出？",o:["你重绘 SVG 示意图","就用现有小图做小卡片","我去找厂家要原图"]},
+ {id:"q4",t:"4. 16 个案例怎么组织？",o:["全部平铺一个列表","按类别分页（厂房/展厅/机库/商超/酒店）","只放 6–8 个最强的"]},
+ {id:"q5",t:"5. 语言？",o:["英文单语","中英双语"]},
+ {id:"q6",t:"6. 联系方式（电话/邮箱/WhatsApp/地址）",o:[],free:"画册里一个都没有，请直接填：电话 / 邮箱 / WhatsApp / 公司英文地址"}
+];
+const NOTES_KEY="steel-review-notes-v1";
+let notes=JSON.parse(localStorage.getItem(NOTES_KEY)||"{}");
+let DATA=[],filter="all",onlyFlagged=false,cur=-1;
+const $=s=>document.querySelector(s);
+const catName={ "all":"全部","diagrams":"标注大图","case-photos":"案例照片","structure-systems":"结构体系","panels":"板材色卡","accessories":"配件","factory":"车间设备" };
+
+fetch("data.json").then(r=>r.json()).then(d=>{
+  DATA=d.assets;
+  buildFilters(); render(); buildQuestions(); updateStats();
+}).catch(e=>{ $("#grid").innerHTML='<p style="color:#dc2626">data.json 加载失败：'+e+'</p>'; });
+
+function buildFilters(){
+  const cats=["all",...Object.keys(catName).filter(k=>k!=="all")];
+  const counts={all:DATA.length};
+  DATA.forEach(a=>counts[a.cat]=(counts[a.cat]||0)+1);
+  $("#filters").innerHTML=cats.filter(c=>counts[c]).map(c=>
+    `<button class="chip${c==="all"?" on":""}" data-c="${c}">${catName[c]||c} <span style="opacity:.6">${counts[c]}</span></button>`).join("");
+  $("#filters").onclick=e=>{const b=e.target.closest(".chip"); if(!b)return;
+    filter=b.dataset.c; document.querySelectorAll("#filters .chip").forEach(x=>x.classList.toggle("on",x===b)); render();};
+  $("#btn-flagged").onclick=()=>{onlyFlagged=!onlyFlagged; $("#btn-flagged").classList.toggle("act",onlyFlagged);
+    $("#btn-flagged").style.background=onlyFlagged?"var(--accent)":"#fff"; $("#btn-flagged").style.color=onlyFlagged?"#fff":"var(--ink)"; render();};
+}
+function render(){
+  const list=DATA.filter(a=>(filter==="all"||a.cat===filter)&&(!onlyFlagged||a.flag));
+  $("#grid").innerHTML=list.map(a=>{
+    const st=notes[a.id]&&notes[a.id].status?notes[a.id].status:"";
+    const stTxt={keep:"保留",repl:"替换",drop:"删掉",hold:"待定"}[st]||"";
+    return `<div class="card" data-id="${a.id}">
+      <div class="thumb"><img loading="lazy" src="${a.file}" alt="${a.name}"></div>
+      <span class="tag">#${a.id}</span>${stTxt?`<span class="st ${st}">${stTxt}</span>`:""}
+      <div class="meta"><b>${a.name}</b>${a.w}×${a.h} · p${a.page}${a.project?" · "+a.project:""}</div>
+      ${a.flag?`<div class="fl">存疑：${a.flag}</div>`:""}
+    </div>`;}).join("");
+  $("#grid").onclick=e=>{const c=e.target.closest(".card"); if(!c)return; open(+c.dataset.id);};
+}
+function list(){return DATA.filter(a=>(filter==="all"||a.cat===filter)&&(!onlyFlagged||a.flag));}
+function open(id){
+  const l=list(); cur=l.findIndex(a=>a.id===id); if(cur<0)cur=0; show();
+}
+function show(){
+  const a=list()[cur]; if(!a)return;
+  $("#lb").classList.add("on"); $("#lb").classList.remove("zoom");
+  $("#lb-img").src=a.file; $("#lb-name").textContent=`#${a.id} ${a.name}`;
+  $("#lb-meta").textContent=`${a.w}×${a.h} px · 源页 p${a.page} · ${catName[a.cat]||a.cat}${a.flag?" · ⚠ "+a.flag:""}`;
+  const n=notes[a.id]||{}; $("#lb-note").value=n.note||"";
+  document.querySelectorAll("#lb .stbtn").forEach(b=>b.classList.toggle("act",(n.status||"")===b.dataset.st));
+  $("#lb-img").style.transform="";
+}
+function close(){ $("#lb").classList.remove("on","zoom"); $("#lb-pv").classList.remove("on"); }
+$("#lb-close").onclick=close;
+$("#lb-prev").onclick=()=>{cur=(cur-1+list().length)%list().length; show();};
+$("#lb-next").onclick=()=>{cur=(cur+1)%list().length; show();};
+$("#lb-zoom").onclick=()=>{ $("#lb").classList.toggle("zoom"); $("#lb-zoom").classList.toggle("act"); };
+$("#lb-src").onclick=()=>{ const a=list()[cur]; if(!a||!a.page)return;
+  const p=String(a.page).padStart(2,"0"); $("#pv-title").textContent=`原画册第 ${a.page} 页（红框位置见素材清单）`;
+  $("#pv-img").src=`pages/steel_p${p}.webp`; $("#lb-pv").classList.add("on"); };
+$("#pv-close").onclick=()=>$("#lb-pv").classList.remove("on");
+document.querySelectorAll("#lb .stbtn").forEach(b=>b.onclick=()=>{
+  const a=list()[cur]; if(!a)return; notes[a.id]=notes[a.id]||{};
+  notes[a.id].status=(notes[a.id].status===b.dataset.st)?"":b.dataset.st;
+  save(); show(); render(); updateStats();
+});
+$("#lb-note").onchange=e=>{const a=list()[cur]; if(!a)return; notes[a.id]=notes[a.id]||{}; notes[a.id].note=e.target.value; save();};
+document.addEventListener("keydown",e=>{
+  if(!$("#lb").classList.contains("on"))return;
+  if(e.key==="Escape")close(); if(e.key==="ArrowLeft")$("#lb-prev").click(); if(e.key==="ArrowRight")$("#lb-next").click();
+});
+function save(){ localStorage.setItem(NOTES_KEY,JSON.stringify(notes)); }
+function updateStats(){
+  $("#s-total").textContent=DATA.length;
+  $("#s-big").textContent=DATA.filter(a=>a.w>=1000).length;
+  $("#s-small").textContent=DATA.filter(a=>a.w<1000).length;
+  $("#s-done").textContent=Object.values(notes).filter(n=>n&&(n.status||n.note)).length;
+}
+function buildQuestions(){
+  $("#qs").innerHTML=QS.map(q=>`<div class="q"><h3>${q.t}</h3>`+
+    (q.o.length?`<div class="opts">${q.o.map((o,i)=>`<label><input type="radio" name="${q.id}" value="${o}"><span>${o}</span></label>`).join("")}</div>`:"")+
+    `<textarea id="t-${q.id}" placeholder="${q.free||"补充说明（可选）"}"></textarea></div>`).join("");
+  const saved=JSON.parse(localStorage.getItem("steel-review-answers")||"{}");
+  QS.forEach(q=>{
+    if(saved[q.id]&&q.o.length){const el=document.querySelector(`input[name="${q.id}"][value="${CSS.escape(saved[q.id])}"]`); if(el)el.checked=true;}
+    if(saved[q.id+"_t"]) $("#t-"+q.id).value=saved[q.id+"_t"];
+  });
+  $("#qs").onchange=saveAnswers;
+}
+function collectAnswers(){
+  const o={}; QS.forEach(q=>{const el=document.querySelector(`input[name="${q.id}"]:checked`);
+    o[q.id]=el?el.value:""; const t=$("#t-"+q.id); if(t&&t.value.trim())o[q.id+"_text"]=t.value.trim();});
+  return o;
+}
+function saveAnswers(){ localStorage.setItem("steel-review-answers",JSON.stringify(collectAnswers())); }
+function exportAll(){
+  saveAnswers();
+  const items=Object.entries(notes).filter(([k,v])=>v&&(v.status||v.note))
+    .map(([k,v])=>{const a=DATA.find(x=>String(x.id)===k)||{};
+      return {id:+k,file:a.file||"",name:a.name||"",status:v.status||"",note:v.note||""};});
+  const payload={reviewed:new Date().toISOString(),project:"steel-structure",assets:items,answers:collectAnswers()};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="steel-review.json"; a.click();
+  ["#export-hint","#export-hint2"].forEach(s=>{const el=$(s); if(el)el.textContent=`已导出 ${items.length} 条素材批注`;});
+}
+$("#btn-export").onclick=exportAll; $("#btn-export2").onclick=exportAll;
+$("#btn-clear").onclick=()=>{ if(confirm("清空本地批注？")){notes={};save();render();updateStats();} };
+document.querySelectorAll("nav.tabs button,.foot-nav button").forEach(b=>b.onclick=()=>{
+  const v=b.dataset.v;
+  document.querySelectorAll("nav.tabs button,.foot-nav button").forEach(x=>x.classList.toggle("on",x.dataset.v===v));
+  ["assets","report","ask"].forEach(k=>$("#v-"+k).classList.toggle("hide",k!==v));
+  window.scrollTo({top:0,behavior:"instant"});
+});
+</script>
+</body>
+</html>
